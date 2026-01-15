@@ -442,17 +442,14 @@ public class FileSystemManager: McuManager {
         [weak self] response, error in
         guard let self else { return }
 
-        self.bootloaderInfo()
-        return
+        guard error == nil, let response, response.rc.isSupported() else {
+            self.log(msg: "Mcu Manager parameters not supported.", atLevel: .warning)
+            self.finishedMcuMgrParametersRequest()  // Proceed to upload.
+            return
+        }
 
-        // guard error == nil, let response, response.rc.isSupported() else {
-        //     self.log(msg: "Mcu Manager parameters not supported.", atLevel: .warning)
-        //     self.finishedMcuMgrParametersRequest()  // Proceed to upload.
-        //     return
-        // }
-
-        // self.receivedMcuMgrParametersResponse(response)
-        // self.finishedMcuMgrParametersRequest()
+        self.receivedMcuMgrParametersResponse(response)
+        self.finishedMcuMgrParametersRequest()
     }
 
     // MARK: uploadCallback
